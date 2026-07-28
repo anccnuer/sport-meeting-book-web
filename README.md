@@ -1,43 +1,120 @@
-# Svelte + Vite
+<div align="center">
 
-This template should help get you started developing with Svelte in Vite.
+# 🏃 运动会秩序册生成系统
 
-## Recommended IDE Setup
+[![Svelte](https://img.shields.io/badge/Svelte-5.x-ff3e00?logo=svelte&style=flat-square)](https://svelte.dev)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646cff?logo=vite&style=flat-square)](https://vitejs.dev)
+[![Pnpm](https://img.shields.io/badge/Pnpm-8.x-yellow?logo=pnpm&style=flat-square)](https://pnpm.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/anccnuer/sport-meeting-book-web?style=flat-square)](https://github.com/anccnuer/sport-meeting-book-web/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/anccnuer/sport-meeting-book-web?style=flat-square)](https://github.com/anccnuer/sport-meeting-book-web/issues)
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+> 在浏览器本地解析 Excel 文件，一键生成 Word 格式的运动会秩序册。数据不上传服务器，完全离线可用。
 
-## Need an official Svelte framework?
+![Demo](https://img.shields.io/badge/Demo-Coming%20Soon-orange?style=flat-square)
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+</div>
 
-## Technical considerations
+## ✨ 功能特性
 
-**Why use this over SvelteKit?**
+- 📄 **Excel 解析** — 支持 `.xlsx` 格式，本地解析无需后端
+- 📊 **数据筛选** — 支持按年级、班级、项目、性别多维度筛选查询
+- 📝 **Word 生成** — 一键导出 `.docx` 格式的秩序册文档
+- 🔒 **完全离线** — 所有数据处理在浏览器本地完成，隐私安全
+- 🎨 **响应式设计** — 适配桌面端与移动端
+- ⚡ **极速构建** — 基于 Vite + Svelte 5 构建，热更新即时生效
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+## 🚀 快速开始
 
-This template contains as little as possible to get started with Vite + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+### 前置需求
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+- [Node.js](https://nodejs.org/) 18+
+- [pnpm](https://pnpm.io/) 8+
 
-**Why include `.vscode/extensions.json`?**
+### 安装与运行
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+```bash
+# 克隆仓库
+git clone https://github.com/anccnuer/sport-meeting-book-web.git
+cd sport-meeting-book-web
 
-**Why enable `checkJs` in the JS template?**
+# 安装依赖
+pnpm install
 
-It is likely that most cases of changing variable types in runtime are likely to be accidental, rather than deliberate. This provides advanced typechecking out of the box. Should you like to take advantage of the dynamically-typed nature of JavaScript, it is trivial to change the configuration.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/sveltejs/svelte-hmr/tree/master/packages/svelte-hmr#preservation-of-local-state).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```js
-// store.js
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+# 启动开发服务器
+pnpm dev
 ```
+
+打开浏览器访问 `http://localhost:5173` 即可使用。
+
+## 📖 使用说明
+
+1. **上传 Excel 文件** — 点击上传区域选择 `.xlsx` 格式的运动员名单
+2. **筛选查询** — 选择年级、班级、项目、性别等条件进行筛选
+3. **生成 Word** — 点击生成按钮下载秩序册 `.docx` 文件
+
+### Excel 文件格式
+
+| 列 | 说明 |
+|---|---|
+| 学号 | 4 位数字编号 |
+| 姓名 | 学生姓名 |
+| 年级 | 1-6 年级 |
+| 班级 | 班级编号 |
+| 项目 | 比赛项目名称 |
+| 性别 | 男 / 女 |
+
+## 🛠️ 技术栈
+
+| 技术 | 用途 |
+|---|---|
+| [Svelte 5](https://svelte.dev) | UI 框架 |
+| [Vite 8](https://vitejs.dev) | 构建工具与开发服务器 |
+| [Tailwind CSS](https://tailwindcss.com) | 样式处理 |
+| [alasql](https://alasql.org) | 浏览器内 SQLite 查询引擎 |
+| [docx](https://docx.js.org) | Word 文档生成 |
+| [read-excel-file](https://github.com/alexey-t/read-excel-file) | Excel 文件解析 |
+| [file-saver](https://github.com/eligrey/FileSaver.js) | 文件下载 |
+
+## 📁 项目结构
+
+```
+sport-meeting-book-web/
+├── public/
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── data.xlsx          # 示例数据
+├── src/
+│   ├── App.svelte         # 主应用组件
+│   ├── main.js            # 应用入口
+│   ├── app.css            # 全局样式
+│   └── lib/
+│       ├── Counter.svelte    # 文件上传与筛选面板
+│       ├── Table.svelte      # 数据表格展示
+│       ├── WordButton.svelte # Word 导出按钮
+│       ├── tools.js          # Excel 解析与数据处理逻辑
+│       └── createTable.js    # 表格生成工具
+├── index.html
+├── vite.config.js
+├── svelte.config.js
+├── package.json
+└── pnpm-lock.yaml
+```
+
+## 🤝 贡献指南
+
+欢迎提交 Issue 和 Pull Request！
+
+1. Fork 本仓库
+2. 创建功能分支 (`git checkout -b feature/your-feature`)
+3. 提交更改 (`git commit -am 'feat: description'`)
+4. 推送分支 (`git push origin feature/your-feature`)
+5. 打开 Pull Request
+
+## 📄 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。
+
+---
+
+<p align="center">Made with ❤️ using <a href="https://svelte.dev">Svelte</a> & <a href="https://vitejs.dev">Vite</a></p>
