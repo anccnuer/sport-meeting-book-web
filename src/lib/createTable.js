@@ -42,6 +42,11 @@ export const title = (text, bold = true) => new Paragraph({
 /** 空行（表格之间分隔用） */
 export const emptyLine = () => new Paragraph({ children: [] });
 
+/** 简单标签文本（非加粗，用于男/女标签） */
+export const label = (text) => new Paragraph({
+  children: [new TextRun({ text, bold: false, size: 22 })]
+});
+
 /**
  * 通用无表头表格
  * @param {Array} data 一维数据数组，如 ['a','b','c','d','e']

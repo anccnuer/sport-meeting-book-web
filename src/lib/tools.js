@@ -78,6 +78,7 @@ export function parseItemByClass(rows) {
 }
 
 export function sortByGroup(arr) {
+  console.log('sortByGroup input:', arr);
   // 1. 按班级分组
   const classMap = new Map();
   arr.forEach(item => {
@@ -85,6 +86,7 @@ export function sortByGroup(arr) {
     if (!classMap.has(cls)) classMap.set(cls, []);
     classMap.get(cls).push(item);
   });
+  console.log('sortByGroup classMap:', classMap);
 
   let buckets = Array.from(classMap.entries())
     .map(([cls, students]) => ({ cls, students }));
@@ -110,11 +112,11 @@ export function sortByGroup(arr) {
   const remaining = buckets.flatMap(b => b.students);
   if (remaining.length > 0) {
     result.push(`第${groupIndex}组`);
-    // 这里不需要再递增 groupIndex，因为后面没有了
     for (const person of remaining) {
       result.push(`${person.number} ${person.name}`);
     }
   }
 
+  console.log('sortByGroup result:', result);
   return result;
 }
