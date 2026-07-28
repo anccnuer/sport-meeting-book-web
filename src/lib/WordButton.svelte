@@ -22,7 +22,7 @@
         );
         console.log(`queryAndSort: grade=${grade}, item=${item}, gender=${gender}, rows=${res.length}`, res);
         if (res.length === 0) return null;
-        
+
         if (isRunningEvent(item)) {
             return sortByGroup(res);
         } else {
@@ -33,7 +33,7 @@
     function buildAthleteReferenceTable() {
         const res = findData(`SELECT name, number, grade, cnum, gender FROM students ORDER BY grade, cnum, gender, number`);
         console.log('buildAthleteReferenceTable: all students', res);
-        
+
         const groups = new Map();
         for (const s of res) {
             const key = `${s.grade}-${s.cnum}-${s.gender}`;
@@ -49,10 +49,9 @@
                 const maleArr = groups.get(maleKey) || [];
                 const femaleArr = groups.get(femaleKey) || [];
                 if (maleArr.length === 0 && femaleArr.length === 0) continue;
-                
-                // 班级标题只写一次
+
                 lines.push({ type: 'title', text: `${g}年级${c}班` });
-                
+
                 if (maleArr.length > 0) {
                     lines.push({ type: 'label', text: '男：' });
                     for (let i = 0; i < maleArr.length; i += 5) {
@@ -81,11 +80,11 @@
         const grade1Items = items[0];
         for (const item of grade1Items) {
             if (isRelayEvent(item)) continue;
-            
+
             for (let g = 1; g <= 3; g++) {
                 const gradeItems = items[g - 1];
                 if (!gradeItems.includes(item)) continue;
-                
+
                 const boys = queryAndSort(g, item, 1);
                 if (boys) {
                     console.log(`添加男子组: grade=${g}, item=${item}, data=`, boys);
@@ -97,7 +96,7 @@
             for (let g = 1; g <= 3; g++) {
                 const gradeItems = items[g - 1];
                 if (!gradeItems.includes(item)) continue;
-                
+
                 const girls = queryAndSort(g, item, -1);
                 if (girls) {
                     console.log(`添加女子组: grade=${g}, item=${item}, data=`, girls);
@@ -116,11 +115,11 @@
         const grade4Items = items[3];
         for (const item of grade4Items) {
             if (isRelayEvent(item)) continue;
-            
+
             for (let g = 4; g <= 6; g++) {
                 const gradeItems = items[g - 1];
                 if (!gradeItems.includes(item)) continue;
-                
+
                 const boys = queryAndSort(g, item, 1);
                 if (boys) {
                     console.log(`添加男子组: grade=${g}, item=${item}, data=`, boys);
@@ -132,7 +131,7 @@
             for (let g = 4; g <= 6; g++) {
                 const gradeItems = items[g - 1];
                 if (!gradeItems.includes(item)) continue;
-                
+
                 const girls = queryAndSort(g, item, -1);
                 if (girls) {
                     console.log(`添加女子组: grade=${g}, item=${item}, data=`, girls);
@@ -144,7 +143,6 @@
             content.push(emptyLine());
         }
 
-        // 参赛运动员号码对照表
         content.push(emptyLine());
         content.push(title("参赛运动员号码对照表"));
         content.push(emptyLine());
@@ -166,4 +164,4 @@
     }
 </script>
 
-<button onclick={d}>导出秩序册</button>
+<button onclick={d} class="btn-accent w-full flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>导出秩序册</button>
