@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏃 运动会秩序册生成系统
+# <img src="assets/title.svg" alt="运动会秩序册生成系统" width="600" />
 
 [![Svelte](https://img.shields.io/badge/Svelte-5.x-ff3e00?logo=svelte&style=flat-square)](https://svelte.dev)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646cff?logo=vite&style=flat-square)](https://vitejs.dev)
@@ -10,8 +10,6 @@
 [![GitHub Issues](https://img.shields.io/github/issues/anccnuer/sport-meeting-book-web?style=flat-square)](https://github.com/anccnuer/sport-meeting-book-web/issues)
 
 > 在浏览器本地解析 Excel 文件，一键生成 Word 格式的运动会秩序册。数据不上传服务器，完全离线可用。
-
-![Demo](https://img.shields.io/badge/Demo-Coming%20Soon-orange?style=flat-square)
 
 </div>
 
@@ -80,25 +78,38 @@ pnpm dev
 
 ```
 sport-meeting-book-web/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+├── assets/
+│   └── title.svg              # Project title logo
 ├── public/
 │   ├── favicon.svg
 │   ├── icons.svg
+│   ├── title.svg               # Static copy of title logo
 │   └── data.xlsx          # 示例数据
 ├── src/
-│   ├── App.svelte         # 主应用组件
-│   ├── main.js            # 应用入口
-│   ├── app.css            # 全局样式
+│   ├── assets/
+│   │   └── title.woff2          # Custom title font
+│   ├── App.svelte         # Main application component
+│   ├── main.js            # App entry point
+│   ├── app.css            # Global styles + @font-face declaration
 │   └── lib/
-│       ├── Counter.svelte    # 文件上传与筛选面板
-│       ├── Table.svelte      # 数据表格展示
-│       ├── WordButton.svelte # Word 导出按钮
-│       ├── tools.js          # Excel 解析与数据处理逻辑
-│       └── createTable.js    # 表格生成工具
+│       ├── Counter.svelte    # File upload & filter panel
+│       ├── Table.svelte      # Data table display
+│       ├── WordButton.svelte # Word export button
+│       ├── tools.js          # Excel parsing & data processing
+│       └── createTable.js    # Table generation utility
 ├── index.html
 ├── vite.config.js
 ├── svelte.config.js
 ├── package.json
-└── pnpm-lock.yaml
+├── pnpm-lock.yaml
+├── LICENSE
+├── CONTRIBUTING.md
+└── README.md
 ```
 
 ## 🤝 贡献指南

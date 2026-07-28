@@ -2,8 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Title';
+  src: url('./assets/title.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-sans: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --font-title: 'Title', 'Noto Sans SC', system-ui, sans-serif;
   --color-primary: #7a9e7b;
   --color-primary-dark: #5c7d5d;
   --color-primary-light: #a8c5a9;

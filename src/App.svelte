@@ -21,7 +21,7 @@
 <div class="bg-texture min-h-screen">
   <nav class="bg-[#faf7f2]/80 backdrop-blur-sm border-b border-[#e0d8ce] px-6 md:px-10 py-4 md:py-5 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto">
-      <a href="/" class="font-semibold text-lg md:text-xl text-[#3d3a36]">
+      <a href="/" style="font-family: var(--font-title)" class="font-semibold text-xl md:text-3xl tracking-wide text-[#3d3a36]">
         运动会秩序册生成系统
       </a>
     </div>
