@@ -1,0 +1,22 @@
+{
+  "name": "sport-word",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "svelte": "^5.56.4",
+    "vite": "^8.1.1"
+  },
+  "dependencies": {
+    "alasql": "^4.17.3",
+    "docx": "^9.7.1",
+    "file-saver": "^2.0.5",
+    "read-excel-file": "^9.3.1"
+  }
+}
