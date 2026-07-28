@@ -1,7 +1,9 @@
 ﻿<script>
-  import readXlsxFile from "read-excel-file/browser";
-  import { parseSheet, parseItem, Init, saveData, parseItemByClass, findData } from "./tools";
-  import WordButton from "./WordButton.svelte";
+import readXlsxFile from "read-excel-file/browser";
+import { parseSheet, parseItem, Init, saveData, parseItemByClass, findData } from "./tools";
+
+let WordButton = $state();
+  import("./WordButton.svelte").then(m => WordButton = m.default);
 
   let { onDataLoaded, onQueryResult } = $props();
 
@@ -138,8 +140,8 @@
         <p class="text-xs text-[#8c8780]">选择筛选条件后点击查询，可留空以查询全部</p>
 
         <div>
-          <label class="text-xs font-medium text-[#8c8780] mb-1 block">年级</label>
-          <select bind:value={grade} onchange={() => classNum = undefined} class="input-field w-full text-sm">
+          <label for="grade" class="text-xs font-medium text-[#8c8780] mb-1 block">年级</label>
+          <select id="grade" bind:value={grade} onchange={() => classNum = undefined} class="input-field w-full text-sm">
             <option value={undefined}>全部年级</option>
             {#each grades as g}
               <option value={g}>{g}年级</option>
@@ -148,8 +150,8 @@
         </div>
 
         <div>
-          <label class="text-xs font-medium text-[#8c8780] mb-1 block">班级</label>
-          <select bind:value={classNum} class="input-field w-full text-sm">
+          <label for="classNum" class="text-xs font-medium text-[#8c8780] mb-1 block">班级</label>
+          <select id="classNum" bind:value={classNum} class="input-field w-full text-sm">
             <option value={undefined}>全部班级</option>
             {#each classOptions as c}
               <option value={c}>{c}班</option>
@@ -158,8 +160,8 @@
         </div>
 
         <div>
-          <label class="text-xs font-medium text-[#8c8780] mb-1 block">比赛项目</label>
-          <select bind:value={selectedItem} class="input-field w-full text-sm">
+          <label for="selectedItem" class="text-xs font-medium text-[#8c8780] mb-1 block">比赛项目</label>
+          <select id="selectedItem" bind:value={selectedItem} class="input-field w-full text-sm">
             <option value={undefined}>全部项目</option>
             {#if grade}
               {#each items[grade - 1] as item}
@@ -176,8 +178,8 @@
         </div>
 
         <div>
-          <label class="text-xs font-medium text-[#8c8780] mb-1 block">性别</label>
-          <select bind:value={gender} class="input-field w-full text-sm">
+          <label for="gender" class="text-xs font-medium text-[#8c8780] mb-1 block">性别</label>
+          <select id="gender" bind:value={gender} class="input-field w-full text-sm">
             <option value={undefined}>全部性别</option>
             {#each genderOptions as g}
               <option value={g.value}>{g.label}</option>
@@ -194,7 +196,9 @@
       </div>
 
       <div class="mt-4 pt-4 border-t border-[#e0d8ce]">
-        <WordButton {items} />
+        {#if WordButton}
+          <WordButton {items} />
+        {/if}
       </div>
     </div>
   {:else}
