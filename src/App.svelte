@@ -1,6 +1,7 @@
 ﻿<script>
   import Counter from "./lib/Counter.svelte";
   import Table from "./lib/Table.svelte";
+  import FloatingGimmick from "./lib/FloatingGimmick.svelte";
 
   let items = $state(null);
   let queryResult = $state(null);
@@ -41,3 +42,5 @@
     </div>
   </main>
 </div>
+
+<FloatingGimmick />
