@@ -1,0 +1,6 @@
+overrides:
+  # alasql 的 optionalDependencies 会拉入 react-native（含 hermes-compiler 等上百 MB），
+  # 纯浏览器项目用不到，直接剔除
+  react-native: '-'
+  react-native-fs: '-'
+  react-native-fetch-blob: '-'

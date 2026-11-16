@@ -18,6 +18,7 @@
 - 📄 **Excel 解析** — 支持 `.xlsx` 格式，本地解析无需后端
 - 📊 **数据筛选** — 支持按年级、班级、项目、性别多维度筛选查询
 - 📝 **Word 生成** — 一键导出 `.docx` 格式的秩序册文档
+- 📋 **成绩单生成** — 按 1-2 / 3-4 / 5-6 年级组分别导出 `.xlsx` 成绩记录表（田赛、投掷、径赛、接力四类版式）
 - 🔒 **完全离线** — 所有数据处理在浏览器本地完成，隐私安全
 - 🎨 **响应式设计** — 适配桌面端与移动端
 - ⚡ **极速构建** — 基于 Vite + Svelte 5 构建，热更新即时生效
@@ -50,6 +51,7 @@ pnpm dev
 1. **上传 Excel 文件** — 点击上传区域选择 `.xlsx` 格式的运动员名单
 2. **筛选查询** — 选择年级、班级、项目、性别等条件进行筛选
 3. **生成 Word** — 点击生成按钮下载秩序册 `.docx` 文件
+4. **导出成绩单** — 按年级组分别下载成绩记录表 `.xlsx`，参赛者已预填，成绩与排名留空
 
 ### Excel 文件格式
 
@@ -71,6 +73,7 @@ pnpm dev
 | [Tailwind CSS](https://tailwindcss.com) | 样式处理 |
 | [alasql](https://alasql.org) | 浏览器内 SQLite 查询引擎 |
 | [docx](https://docx.js.org) | Word 文档生成 |
+| [exceljs](https://github.com/exceljs/exceljs) | 成绩单 xlsx 生成 |
 | [read-excel-file](https://github.com/alexey-t/read-excel-file) | Excel 文件解析 |
 | [file-saver](https://github.com/eligrey/FileSaver.js) | 文件下载 |
 
@@ -100,6 +103,8 @@ sport-meeting-book-web/
 │       ├── Counter.svelte    # File upload & filter panel
 │       ├── Table.svelte      # Data table display
 │       ├── WordButton.svelte # Word export button
+│       ├── ScoreSheetPanel.svelte  # Score sheet download panel
+│       ├── scoreSheet/       # 成绩单规格/取数/xlsx 生成
 │       ├── tools.js          # Excel parsing & data processing
 │       └── createTable.js    # Table generation utility
 ├── index.html

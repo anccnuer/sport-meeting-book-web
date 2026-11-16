@@ -77,8 +77,11 @@ export function parseItemByClass(rows) {
     return items;
 }
 
-export function sortByGroup(arr) {
-  console.log('sortByGroup input:', arr);
+/**
+ * 径赛分组：按班级轮流取人，每组最多 size 人
+ * @returns {Array<Array<{number:number,name:string,cnum:number}>>}
+ */
+export function groupIntoRaces(arr, size = 3) {
   // 1. 按班级分组
   const classMap = new Map();
   arr.forEach(item => {
@@ -86,37 +89,39 @@ export function sortByGroup(arr) {
     if (!classMap.has(cls)) classMap.set(cls, []);
     classMap.get(cls).push(item);
   });
-  console.log('sortByGroup classMap:', classMap);
 
-  let buckets = Array.from(classMap.entries())
+  const buckets = Array.from(classMap.entries())
     .map(([cls, students]) => ({ cls, students }));
 
-  const result = ["", "第一道", "第二道", "第三道"];
-  let groupIndex = 1;
+  const races = [];
 
-  // 2. 贪心取满 3 人的组
+  // 2. 贪心取满 size 人的组
   while (true) {
     buckets.sort((a, b) => b.students.length - a.students.length);
     const available = buckets.filter(b => b.students.length > 0);
-    if (available.length < 3) break;
+    if (available.length < size) break;
 
-    result.push(`第${groupIndex}组`);
-    groupIndex++;
-    for (let i = 0; i < 3; i++) {
-      const person = available[i].students.shift();
-      result.push(`${person.number} ${person.name}`);
+    const race = [];
+    for (let i = 0; i < size; i++) {
+      race.push(available[i].students.shift());
     }
+    races.push(race);
   }
 
-  // 3. 剩余的人（1~2人）作为最后一组
+  // 3. 剩余的人作为最后一组
   const remaining = buckets.flatMap(b => b.students);
-  if (remaining.length > 0) {
-    result.push(`第${groupIndex}组`);
-    for (const person of remaining) {
+  if (remaining.length > 0) races.push(remaining);
+
+  return races;
+}
+
+export function sortByGroup(arr) {
+  const result = ["", "第一道", "第二道", "第三道"];
+  groupIntoRaces(arr, 3).forEach((race, index) => {
+    result.push(`第${index + 1}组`);
+    for (const person of race) {
       result.push(`${person.number} ${person.name}`);
     }
-  }
-
-  console.log('sortByGroup result:', result);
+  });
   return result;
 }

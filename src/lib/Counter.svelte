@@ -1,6 +1,7 @@
 ﻿<script>
 import readXlsxFile from "read-excel-file/browser";
 import { parseSheet, parseItem, Init, saveData, parseItemByClass, findData } from "./tools";
+import ScoreSheetPanel from "./ScoreSheetPanel.svelte";
 
 let WordButton = $state();
   import("./WordButton.svelte").then(m => WordButton = m.default);
@@ -199,6 +200,7 @@ let WordButton = $state();
         {#if WordButton}
           <WordButton {items} />
         {/if}
+        <ScoreSheetPanel {items} />
       </div>
     </div>
   {:else}

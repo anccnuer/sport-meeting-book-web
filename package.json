@@ -18,6 +18,7 @@
   "dependencies": {
     "alasql": "^4.17.3",
     "docx": "^9.7.1",
+    "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
     "read-excel-file": "^9.3.1"
   }
