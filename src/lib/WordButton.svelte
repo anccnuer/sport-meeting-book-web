@@ -1,6 +1,6 @@
 ﻿<script>
     import { title, table, emptyLine, exportWord, label } from "./createTable";
-    import { findData, sortByGroup } from "./tools";
+    import { findData, sortByGroup, uniqueAthletes } from "./tools";
     let { items } = $props();
 
     function getGenderLabel(g) {
@@ -32,10 +32,10 @@
 
     function buildAthleteReferenceTable() {
         const res = findData(`SELECT name, number, grade, cnum, gender FROM students ORDER BY grade, cnum, gender, number`);
-        console.log('buildAthleteReferenceTable: all students', res);
+        const athletes = uniqueAthletes(res);
 
         const groups = new Map();
-        for (const s of res) {
+        for (const s of athletes) {
             const key = `${s.grade}-${s.cnum}-${s.gender}`;
             if (!groups.has(key)) groups.set(key, []);
             groups.get(key).push(`${s.number} ${s.name}`);

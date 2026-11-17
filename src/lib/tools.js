@@ -1,6 +1,7 @@
 import alasql from 'alasql';
 export function Init() {
     alasql('CREATE TABLE IF NOT EXISTS students (number INT, name STRING, item STRING, grade INT, cnum INT, gender INT)');
+    alasql('DELETE FROM students');
 }
 
 export function saveData(datas) {
@@ -11,6 +12,28 @@ export function findData(sql) {
     const res = alasql(sql);
     return res;
 }
+
+/**
+ * 按运动员身份去重报名记录，姓名统一 trim 后返回
+ */
+export function uniqueAthletes(rows) {
+    const seen = new Set();
+    const athletes = [];
+    let skipped = 0;
+    for (const s of rows) {
+        const name = String(s.name ?? "").trim();
+        const key = JSON.stringify([s.grade, s.cnum, s.gender, s.number, name]);
+        if (seen.has(key)) {
+            skipped++;
+            continue;
+        }
+        seen.add(key);
+        athletes.push({ ...s, name });
+    }
+    console.log('uniqueAthletes: skipped duplicates =', skipped);
+    return athletes;
+}
+
 export function parseSheet(array) {
     let sheet = []
     array.forEach(row => {

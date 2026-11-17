@@ -1,23 +1,47 @@
 import {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
-  WidthType, AlignmentType, BorderStyle
+  WidthType, AlignmentType, BorderStyle, TableLayoutType
 } from 'docx';
 import { saveAs } from 'file-saver';
 
+const TABLE_WIDTH = 9026;
+const NUMBER_WIDTH = 700;
+const ATHLETE_PATTERN = /^(\d{4})\s+(.+)$/;
+
 // ====================== 内部私有方法 ======================
+/** 解析“号码 姓名”条目，非运动员内容返回 null */
+const _parseAthlete = (value) => {
+  const match = String(value ?? "").match(ATHLETE_PATTERN);
+  if (!match) return null;
+  const name = match[2].trim();
+  return name ? { number: match[1], name } : null;
+};
+
 /** 单个单元格 */
-const _cell = (text) => new TableCell({
-  width: { size: 1200, type: WidthType.DXA },
+const _cell = (text, width, alignment = AlignmentType.CENTER, columnSpan = 1) => new TableCell({
+  width: { size: width, type: WidthType.DXA },
+  columnSpan,
   children: [new Paragraph({
-    alignment: AlignmentType.CENTER,
-    children: [new TextRun(String(text))]
+    alignment,
+    children: [new TextRun(String(text ?? ""))]
   })]
 });
 
-/** 单行数据生成表格行 */
-const _row = (cellTexts) => new TableRow({
-  children: cellTexts.map(t => _cell(t))
-});
+/** 单行数据生成表格行：运动员条目拆为号码/姓名两列，其余跨两列 */
+const _row = (cellTexts, pairWidth, numberWidth) => {
+  const nameWidth = pairWidth - numberWidth;
+  const children = [];
+  for (const cellText of cellTexts) {
+    const athlete = _parseAthlete(cellText);
+    if (athlete) {
+      children.push(_cell(athlete.number, numberWidth, AlignmentType.CENTER));
+      children.push(_cell(athlete.name, nameWidth, AlignmentType.LEFT));
+    } else {
+      children.push(_cell(cellText ?? "", pairWidth, AlignmentType.CENTER, 2));
+    }
+  }
+  return new TableRow({ children });
+};
 
 /** 一维数组按列数切割为二维行数据 */
 const _splitToRows = (data, columnCount) => {
@@ -53,13 +77,22 @@ export const label = (text) => new Paragraph({
  * @param {number} columnCount 列数，默认 5 列
  */
 export const table = (data, columnCount = 5) => {
-  const rowDataList = _splitToRows(data, columnCount);
-  const rows = rowDataList.map(row => _row(row));
+  const count = Math.max(1, columnCount);
+  const pairWidth = Math.floor(TABLE_WIDTH / count);
+  const numberWidth = Math.min(NUMBER_WIDTH, Math.floor(pairWidth / 2));
+  const columnWidths = [];
+  for (let i = 0; i < count; i++) {
+    columnWidths.push(numberWidth, pairWidth - numberWidth);
+  }
+  columnWidths[columnWidths.length - 1] += TABLE_WIDTH - pairWidth * count;
+
+  const rowDataList = _splitToRows(data, count);
+  const rows = rowDataList.map(row => _row(row, pairWidth, numberWidth));
 
   return new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
-    // 按列数自动生成列配置
-    columns: Array.from({ length: columnCount }, () => ({ size: 1200, type: WidthType.DXA })),
+    width: { size: TABLE_WIDTH, type: WidthType.DXA },
+    columnWidths,
+    layout: TableLayoutType.FIXED,
     // 全透明无边框
     borders: {
       top: { style: BorderStyle.NIL },
